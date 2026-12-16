@@ -1821,6 +1821,69 @@ render();
   font-size:12.5px;color:#8B5E3C;cursor:pointer;transition:transform .12s}
 .pnew:active{transform:scale(.98)}
 </style>
+<style id="v4">
+/* ===== v4 视觉加强：纸更暖、卡片与按钮更有对比、少量奶油蓝条纹 ===== */
+:root{
+  --paper:#F4EBD8; --card:#FFFDF6;
+  --ink:#5B422F; --ink2:#7A5C45; --ink3:#A1856A;
+  --line:rgba(122,88,60,.48); --line2:rgba(122,88,60,.26);
+  --pink:#EDC8BA; --brown:#BE8F69; --leaf:#87A074; --tomato:#CB6152;
+  --cream:#F8E7CE; --blue:#CFE1E3; --blue-soft:rgba(191,215,219,.6); --blue-line:rgba(126,168,173,.5);
+  --strip:repeating-linear-gradient(90deg,rgba(188,212,216,.8) 0 5px,rgba(255,253,246,0) 5px 12px);
+  --sh:0 1px 0 rgba(122,88,60,.09),0 9px 18px -15px rgba(91,66,47,.6);
+}
+/* 纸：暖一层，叠极淡手账格 */
+body{background-color:var(--paper);background-image:
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='.05'/></svg>"),
+  repeating-linear-gradient(0deg,rgba(188,212,216,.11) 0 1px,rgba(0,0,0,0) 1px 28px),
+  repeating-linear-gradient(90deg,rgba(188,212,216,.075) 0 1px,rgba(0,0,0,0) 1px 28px);
+  background-attachment:fixed,fixed,fixed}
+/* 卡片：边框更深一点，落一张很轻的影 */
+.card,.sticky,.fmini,.hero,.search,.qbtn,.btn,.top .back,.pnew{
+  border-color:var(--line);box-shadow:var(--sh)}
+.card,.sticky,.hero,.fmini,.search,.qbtn,.btn,.top .back{background:var(--card)}
+.card:nth-of-type(4n)::before{background:var(--blue-soft);width:42px;transform:rotate(4deg);border-color:var(--blue-line)}
+.sticky:nth-child(3n)::before{background:var(--blue-soft);border-color:var(--blue-line)}
+/* hero 顶上一条奶油蓝条纹 */
+.hero{padding-top:15px}
+.hero::after{content:'';position:absolute;left:0;right:0;top:0;height:6px;background-image:var(--strip);opacity:.95}
+/* 首页四格：每格一点底色，按钮和背景分开 */
+.qbtn{border-color:rgba(122,88,60,.4)}
+.qbtn:nth-child(1){background:#FBE8DC}
+.qbtn:nth-child(2){background:#ECF1E3}
+.qbtn:nth-child(3){background:#FCF2DF}
+.qbtn:nth-child(4){background:#E6EFF0}
+.qbtn:nth-child(4)::after{content:'';position:absolute;right:12px;bottom:10px;width:36px;height:6px;border-radius:3px;
+  background-image:var(--strip);opacity:.9}
+.qbtn:active{transform:scale(.96)}
+/* 按钮：底色更实，文字更深 */
+.btn{background:var(--card);border-color:rgba(122,88,60,.52);color:var(--ink)}
+.btn.primary{background:var(--pink);border-color:rgba(178,96,78,.55);border-bottom-color:rgba(178,96,78,.7)}
+.btn.leaf{background:#E4EBD8;border-color:rgba(120,148,102,.6)}
+.btn.ghost{background:rgba(255,253,246,.7);border-style:dashed}
+.btn:active{background:#F7E7DB}
+/* 底部导航：奶油蓝细条纹 + 当前页浅蓝底 */
+.tabbar{background:rgba(254,250,240,.97);border-top:1px dashed var(--line);box-shadow:0 -7px 16px -14px rgba(91,66,47,.7)}
+.tabbar::before{content:'';position:absolute;left:0;right:0;top:-1px;height:4px;background-image:var(--strip);opacity:.9}
+.tab{border-radius:12px 10px 13px 11px;transition:background .2s,color .2s}
+.tab.on{background:rgba(207,225,227,.55);color:var(--ink)}
+/* 胶囊与食材卡 */
+.chip,.pch,.ing,.catb.on,.fld input,.fld textarea,.fld select{background:var(--card);border-color:rgba(122,88,60,.36)}
+.ing{box-shadow:0 1px 0 rgba(122,88,60,.07)}
+.chip.on,.ing.on{background:var(--pink);border-color:rgba(178,96,78,.5)}
+.pch.on{background:var(--blue);background-image:var(--strip);border-color:var(--blue-line);color:#3F5C5E}
+/* 食材库顶部添加入口：条纹奶油蓝 */
+.pnew{background:var(--blue);background-image:var(--strip);border-color:rgba(112,152,158,.6);color:#3D5857;
+  font-weight:400;letter-spacing:.2px;text-shadow:0 1px 0 rgba(255,253,246,.75)}
+.pnew:active{background-image:var(--strip);filter:brightness(.985)}
+.ing span{color:var(--ink2)}
+/* 冰箱小卡与到期标签 */
+.fmini{border-color:var(--line2)}
+.fmini .d.soon{background:rgba(239,207,194,.6)}
+/* toast 与弹层 */
+#toast{background:rgba(255,253,246,.99);border-color:var(--line);box-shadow:0 3px 14px -8px rgba(91,66,47,.6)}
+.sheet-body{background-image:repeating-linear-gradient(0deg,rgba(188,212,216,.1) 0 1px,rgba(0,0,0,0) 1px 28px)}
+</style>
 
 <script>
 /* ================= 家乡味 · 数据 ================= */
